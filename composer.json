@@ -1,0 +1,14 @@
+{
+  "name": "petlium/sdk",
+  "description": "PHP client for the Petlium reference API",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Petlium\\": "src/"
+    }
+  },
+  "license": "MIT"
+}
