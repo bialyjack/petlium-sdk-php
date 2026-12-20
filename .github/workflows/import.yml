@@ -1,0 +1,31 @@
+name: Import PHP releases
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      check_tag:
+        description: Optional existing tag for a read-only archive check
+        type: string
+permissions:
+  contents: write
+concurrency: php-mirror-import
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          ref: main
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_TAG: ${{ inputs.check_tag }}
+        run: |
+          if [ -n "$CHECK_TAG" ]; then
+            python3 .github/import.py "$CHECK_TAG"
+          else
+            python3 .github/import.py
+          fi
